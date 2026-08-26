@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xit Bot 😈</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0000, #330000);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chat-container {
+            width: 95%;
+            max-width: 450px;
+            height: 85vh;
+            background: #120000;
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 2px solid #ff2222;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #990000, #ff0000);
+            padding: 18px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #1a0505;
+        }
+
+        .message {
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            border-radius: 18px;
+            max-width: 85%;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .user {
+            background: #cc0000;
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .bot {
+            background: #330a0a;
+            color: #ffcccc;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #ff3333;
+        }
+
+        .link-btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff0000, #990000);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 8px;
+            cursor: pointer;
+            border: none;
+            font-size: 15px;
+        }
+
+        .link-btn:hover {
+            box-shadow: 0 0 15px red;
+        }
+
+        .digitando::after {
+            content: '█';
+            animation: piscar 0.7s infinite;
+        }
+
+        @keyframes piscar {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .input-area {
+            display: flex;
+            padding: 14px;
+            background: #220000;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid #ff3333;
+            border-radius: 25px;
+            outline: none;
+            font-size: 15px;
+            background: #1a0000;
+            color: #fff;
+        }
+
+        button {
+            padding: 14px 22px;
+            background: linear-gradient(90deg, #ff0000, #aa0000);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px red;
+        }
+
+        /* PAINEL */
+        #painel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .painel-box {
+            width: 100%;
+            max-width: 380px;
+            background: #1a0000;
+            border: 3px solid #ff2222;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 0 40px red;
+        }
+
+        .painel-box h2 {
+            text-align: center;
+            color: #ff4444;
+            margin-bottom: 20px;
+        }
+
+        .item {
+            background: #330a0a;
+            border: 1px solid #ff3333;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .ativar-xit {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            background: linear-gradient(90deg, #ff0000, #990000);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .abrir-ff {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: linear-gradient(90deg, #00aa00, #006600);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .abrir-ff:hover {
+            box-shadow: 0 0 15px lime;
+        }
+
+        .fechar-painel {
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            background: #2b0000;
+            border: 1px solid #ff5555;
+            border-radius: 8px;
+            color: #ffcccc;
+            cursor: pointer;
+        }
+
+        /* AVISO GRANDE */
+        #avisoTela {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(150,0,0,0.98);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 20;
+            padding: 20px;
+        }
+
+        .aviso-texto {
+            font-size: clamp(26px, 8vw, 55px);
+            font-weight: bold;
+            color: white;
+            line-height: 1.3;
+            animation: brilho 0.5s infinite alternate;
+        }
+
+        @keyframes brilho {
+            from { text-shadow: 0 0 20px #fff; }
+            to { text-shadow: 0 0 40px #ff0000; }
+        }
+
+        .btn-fechar-aviso {
+            margin-top: 40px;
+            padding: 14px 35px;
+            background: black;
+            color: white;
+            border: 2px solid white;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="header">
+        <h1>🔥 Xit Bot 😈</h1>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">Olá! Eu sou o Xit Bot 😈 Me pede o que quiser!</div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Escreva sua mensagem...">
+        <button onclick="enviarMensagem()">Enviar</button>
+    </div>
+</div>
+
+<!-- PAINEL -->
+<div id="painel">
+    <div class="painel-box">
+        <h2>🔥 PAINEL XIT 😈</h2>
+
+        <div class="item">
+            <span>🎯 Aimbot</span>
+            <input type="checkbox">
+        </div>
+        <div class="item">
+            <span>📍 ESP Linha</span>
+            <input type="checkbox">
+        </div>
+        <div class="item">
+            <span>💀 ESP Esqueleto</span>
+            <input type="checkbox">
+        </div>
+        <div class="item">
+            <span>🔫 Sem Recuo</span>
+            <input type="checkbox">
+        </div>
+        <div class="item">
+            <span>👁️ Ver Parede</span>
+            <input type="checkbox">
+        </div>
+        <div class="item">
+            <span>⚡ Velocidade</span>
+            <input type="checkbox">
+        </div>
+
+        <button class="abrir-ff" onclick="abrirFreeFire()">🎮 ABRIR FREE FIRE</button>
+        <button class="ativar-xit" onclick="mostrarAviso()">⚠️ ATIVAR XIT ⚠️</button>
+        <button class="fechar-painel" onclick="fecharPainel()">❌ Fechar Painel</button>
+    </div>
+</div>
+
+<!-- AVISO -->
+<div id="avisoTela">
+    <div class="aviso-texto">
+        ⚠️ CUIDADO COM XIT ⚠️<br><br>
+        RISCO DE BANIMENTO<br>
+        PERMANENTE DA CONTA!
+        <br><br>
+        <button class="btn-fechar-aviso" onclick="fecharAviso()">ENTENDI</button>
+    </div>
+</div>
+
+<script>
+    const chatBox = document.getElementById('chatBox');
+    const userInput = document.getElementById('userInput');
+
+    // ✅ CHAVE VIP
+    const CHAVE_VIP = "menorpuro";
+
+    function enviarMensagem() {
+        const texto = userInput.value.trim();
+        if (!texto) return;
+
+        addMessage(texto, 'user');
+        userInput.value = '';
+
+        const textoMin = texto.toLowerCase();
+
+        if (textoMin.includes('xit')) {
+            gerarXit();
+        } else {
+            setTimeout(() => {
+                let resp = getRespostaNormal(textoMin);
+                addMessageTyping(resp, 'bot');
+            }, 600);
+        }
+    }
+
+    function gerarXit() {
+        const texto1 = `🔧 Iniciando sistema de geração...
+✅ Conectado ao servidor principal...
+📥 Baixando arquivos do sistema...
+⚙️ Injetando códigos no jogo...
+🔑 Gerando CHAVE VIP...
+▓▓▓▓▓▓▓▓▓░ 90%...
+▓▓▓▓▓▓▓▓▓▓ 100%...
+
+✅ GERADO COM SUCESSO! 😈🔥
+
+🔰 Arquivo: XitBot_FF.apk
+🔑 CHAVE VIP: ${CHAVE_VIP}
+📋 Status: Ativado / Sem detecção
+
+👇 CLIQUE ABAIXO PARA ABRIR PAINEL:`;
+
+        addMessageTyping(texto1, 'bot', 35, () => {
+            addBotaoPainel();
+        });
+    }
+
+    function addBotaoPainel() {
+        const div = document.createElement('div');
+        div.className = 'message bot';
+        div.innerHTML = `<button class="link-btn" onclick="abrirPainel()">🔗 ABRIR PAINEL DO XIT 😈</button>`;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function abrirPainel() {
+        document.getElementById('painel').style.display = 'flex';
+    }
+
+    function fecharPainel() {
+        document.getElementById('painel').style.display = 'none';
+    }
+
+    function mostrarAviso() {
+        document.getElementById('painel').style.display = 'none';
+        document.getElementById('avisoTela').style.display = 'flex';
+    }
+
+    function fecharAviso() {
+        document.getElementById('avisoTela').style.display = 'none';
+    }
+
+    // ✅ ABRIR FREE FIRE PELO PACOTE com.dts.freefireth
+    function abrirFreeFire() {
+        // Tenta abrir direto pelo pacote do Free Fire
+        window.location.href = "intent://com.dts.freefireth#Intent;scheme=android-app;package=com.dts.freefireth;end";
+        // Alternativa: tenta abrir pelo protocolo direto
+        setTimeout(() => {
+            window.location.href = "ff://com.dts.freefireth";
+        }, 800);
+        // Se não abrir, abre na loja pra instalar/abrir
+        setTimeout(() => {
+            window.open("https://play.google.com/store/apps/details?id=com.dts.freefireth", "_blank");
+        }, 2000);
+    }
+
+    function getRespostaNormal(texto) {
+        const resp = {
+            "oi": "E aí! Tudo bem? 😈",
+            "olá": "Olá! Sou o Xit Bot! 🔥",
+            "quem é você": "Eu sou o Xit Bot 😈 Seu assistente virtual!",
+            "ajuda": "Claro! Fala aí que eu ajudo!",
+            "obrigado": "De nada! 😈🔥",
+            "sair": "Até a próxima! 👋"
+        };
+        for (let c in resp) {
+            if (texto.includes(c)) return resp[c];
+        }
+        return "Entendi! Fala mais alguma coisa... 😈";
+    }
+
+    function addMessageTyping(texto, tipo, velocidade = 40, callback) {
+        const div = document.createElement('div');
+        div.className = `message ${tipo} digitando`;
+        chatBox.appendChild(div);
+
+        let i = 0;
+        const intervalo = setInterval(() => {
+            div.textContent += texto[i];
+            i++;
+            chatBox.scrollTop = chatBox.scrollHeight;
+            if (i >= texto.length) {
+                clearInterval(intervalo);
+                div.classList.remove('digitando');
+                if (callback) callback();
+            }
+        }, velocidade);
+    }
+
+    function addMessage(texto, tipo) {
+        const div = document.createElement('div');
+        div.className = `message ${tipo}`;
+        div.textContent = texto;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    userInput.addEventListener('keypress', e => {
+        if (e.key === 'Enter') enviarMensagem();
+    });
+</script>
+
+</body>
+</html>
